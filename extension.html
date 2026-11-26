@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome 拡張機能版｜歌ってみた キー＆BPMチェッカー</title>
+<meta name="description" content="YouTube・ニコニコの動画ページでアイコンを押すだけで、再生中の曲のキーと BPM を動画の横に表示する Chrome 拡張機能版の入れ方と使い方です。">
+<link rel="canonical" href="https://nor1kazubasket7-blip.github.io/key-bpm-checker/extension.html">
+<meta property="og:url" content="https://nor1kazubasket7-blip.github.io/key-bpm-checker/extension.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="歌ってみた キー＆BPMチェッカー">
+<meta property="og:title" content="Chrome 拡張機能版｜歌ってみた キー＆BPMチェッカー">
+<meta property="og:description" content="YouTube・ニコニコの動画ページでアイコンを押すだけで、再生中の曲のキーと BPM を動画の横に表示する Chrome 拡張機能版の入れ方と使い方です。">
+<meta property="og:image" content="https://nor1kazubasket7-blip.github.io/key-bpm-checker/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@yunonunity">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-nav"><div class="nav-inner">
+  <a class="brand" href="./"><img src="assets/favicon.png" alt="" width="26" height="26">歌ってみた キー＆BPMチェッカー</a>
+  <nav aria-label="サイト内"><a href="./">ツール</a><a href="guide.html">使い方</a><a href="key.html">キーの話</a><a href="bpm.html">BPMの話</a><a href="extension.html" aria-current="page">拡張機能</a></nav>
+</div></header>
+<main class="page">
+<article class="article">
+  <h1>Chrome 拡張機能版</h1>
+  <p class="article-lede">よく使う人には拡張機能版がおすすめです。YouTube やニコニコの動画ページでアイコンを押すだけで、画面の右上にキーと BPM が表示されます。タブを共有する操作はいりません。</p>
+
+  <h2>サイト版との違い</h2>
+  <div class="table-wrap">
+  <table class="compare-table">
+    <thead><tr><th></th><th>サイト版（タブ共有）</th><th>拡張機能版</th></tr></thead>
+    <tbody>
+      <tr><th>始め方</th><td>毎回、共有するタブを選ぶ</td><td>アイコンを押すだけ</td></tr>
+      <tr><th>広告の間</th><td>広告の音も解析に入る</td><td>自動で止まる</td></tr>
+      <tr><th>動画を切り替えたとき</th><td>「最初からやり直す」を押す</td><td>自動でやり直す</td></tr>
+      <tr><th>倍速再生</th><td>BPM がずれる</td><td>自動で補正</td></tr>
+      <tr><th>転調の位置</th><td>解析開始からの時間</td><td>押すとその位置へ移動</td></tr>
+      <tr><th>入れる手間</th><td>なし</td><td>最初に 1 回だけ</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>入れ方（Chrome・Edge、最初の 1 回だけ）</h2>
+  <ol class="steps">
+    <li><a href="download/kbpm-extension.zip" download>拡張機能をダウンロード</a>（zip ファイル）して、右クリック →「すべて展開」で展開します。展開したフォルダは、消したり移動したりしない場所に置いてください。</li>
+    <li>Chrome のアドレスバーに <code>chrome://extensions</code> と入力して開きます（Edge は <code>edge://extensions</code>）。</li>
+    <li>右上（Edge は左側）の「デベロッパー モード」をオンにします。</li>
+    <li>「パッケージ化されていない拡張機能を読み込む」を押して、展開した中の <code>extension</code> フォルダを選びます。</li>
+    <li>ツールバーのパズルの形のボタンから「歌ってみた キー＆BPMチェッカー」の横のピンを押して固定しておくと便利です。</li>
+  </ol>
+  <p>Chrome の起動時に「デベロッパー モードの拡張機能を無効にする」と表示された場合は、そのまま閉じてください（無効にすると使えなくなります）。</p>
+
+  <h2>使い方</h2>
+  <ol class="steps">
+    <li>YouTube かニコニコで動画を開きます。</li>
+    <li>ツールバーのアイコン（またはキーボードの <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>）を押すと、画面右上にパネルが出ます。</li>
+    <li>動画を再生すると数秒で結果が出て、40 秒ほどで安定します。</li>
+  </ol>
+  <p>パネルでは、候補のキーの主和音を鳴らして聴き比べたり、拍に合わせたクリック音を重ねたり、原曲として登録して歌ってみたとのキーの差を見たりできます。音は拡張機能の中だけで処理され、外部には送信されません。</p>
+  <p class="article-next"><a class="btn primary" href="download/kbpm-extension.zip" download>拡張機能をダウンロード</a> <a class="btn" href="./">サイト版を使う</a></p>
+</article>
+
+</main>
+<footer class="site-foot"><div class="foot-inner">
+  <div class="foot-row">
+    <p>作った人：<strong>ゆのん</strong>（歌い手）　<a href="https://www.youtube.com/@%E3%82%86%E3%81%AE%E3%82%93-yunonunity" target="_blank" rel="noopener">YouTube</a>　<a href="https://x.com/yunonunity" target="_blank" rel="noopener">X（@yunonunity）</a></p>
+    <p class="foot-links"><a href="about.html">運営者情報・お問い合わせ</a><a href="privacy.html">プライバシーポリシー・免責事項</a></p>
+  </div>
+  <p>音声はすべてお使いのブラウザの中で解析され、外部には送信されません。　© 2026 ゆのん</p>
+</div></footer>
+</body>
+</html>

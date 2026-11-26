@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歌ってみた キー＆BPMチェッカー｜歌ってみたのキーとBPMをその場で判定</title>
+<meta name="description" content="YouTube などで再生中の歌ってみたや原曲のキー（調）と BPM を、その場で判定する無料ツール。原曲と比べて何キー上げ・下げしているかも分かります。音声はブラウザの中だけで処理されます。">
+<link rel="canonical" href="https://nor1kazubasket7-blip.github.io/key-bpm-checker/">
+<meta property="og:url" content="https://nor1kazubasket7-blip.github.io/key-bpm-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="歌ってみた キー＆BPMチェッカー">
+<meta property="og:title" content="歌ってみた キー＆BPMチェッカー｜歌ってみたのキーとBPMをその場で判定">
+<meta property="og:description" content="YouTube などで再生中の歌ってみたや原曲のキー（調）と BPM を、その場で判定する無料ツール。原曲と比べて何キー上げ・下げしているかも分かります。音声はブラウザの中だけで処理されます。">
+<meta property="og:image" content="https://nor1kazubasket7-blip.github.io/key-bpm-checker/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@yunonunity">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-nav"><div class="nav-inner">
+  <a class="brand" href="./"><img src="assets/favicon.png" alt="" width="26" height="26">歌ってみた キー＆BPMチェッカー</a>
+  <nav aria-label="サイト内"><a href="./" aria-current="page">ツール</a><a href="guide.html">使い方</a><a href="key.html">キーの話</a><a href="bpm.html">BPMの話</a><a href="extension.html">拡張機能</a></nav>
+</div></header>
+<main class="page">
+
+  <header class="top">
+    <h1>歌ってみた キー＆BPMチェッカー</h1>
+    <p class="lede">YouTube などで再生中の曲や、手元の音声ファイルから、キー（調）とBPMをその場で調べます。原曲と比べて「何キー下げて歌っているか」も分かります。音声はこのブラウザの中だけで解析され、どこにも送信されません。</p>
+    </header>
+
+  <section class="welcome" id="welcome" hidden>
+    <h2>インストールできました</h2>
+    <p>YouTube かニコニコで動画を開いて、ツールバーの拡張機能アイコン（<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>）を押してください。動画の横にキーとBPMが表示されます。このページでは、手元の音声ファイルを解析できます。</p>
+  </section>
+
+  <section class="live" id="live" hidden aria-label="再生中のタブを解析">
+    <div class="live-idle" id="liveIdle">
+      <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36v22H6zm4 4v14h28V14zM16 38h16v4H16z" fill="currentColor"/><path d="M21 17.5v7l6-3.5z" fill="currentColor"/></svg>
+      <div>
+        <p class="drop-title">YouTube などで再生中の曲を、そのまま調べる</p>
+        <p class="drop-sub">ボタンを押して曲を流しているタブを選び、<b>「タブの音声も共有する」をオン</b>にして「共有」を押してください。パソコンの Chrome・Edge で使えます。</p>
+      </div>
+      <button type="button" class="btn primary" id="liveBtn">再生中のタブを解析</button>
+    </div>
+    <div class="live-on" id="liveOn" hidden>
+      <p class="live-status"><span class="rec" aria-hidden="true"></span><span id="liveStatus" role="status">準備中…</span></p>
+      <div class="live-row">
+        <label class="live-name"><span>曲名メモ</span><input type="text" id="liveName" maxlength="60" placeholder="例：〇〇（原曲）"></label>
+        <button type="button" class="btn small" id="liveReset">最初からやり直す</button>
+        <button type="button" class="btn small ghost" id="liveStop">共有を止める</button>
+      </div>
+    </div>
+    <p class="drop-error" id="liveError" role="alert" hidden></p>
+  </section>
+
+  <section id="drop" class="drop" aria-label="ファイルを読み込む">
+    <input type="file" id="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.flac,.ogg,.opus,.aac,.mp4,.webm,.mov,.mkv">
+    <div class="drop-idle">
+      <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6v24.5a6.5 6.5 0 1 1-4-6V12l-10 3v19.5a6.5 6.5 0 1 1-4-6V12z" fill="currentColor"/></svg>
+      <div>
+        <p class="drop-title">音声・動画ファイルをここにドロップ</p>
+        <p class="drop-sub">mp3・m4a・wav・flac・ogg・mp4 など。歌ってみたの音源でも、原曲やオフボーカルでも使えます。</p>
+      </div>
+      <label for="file" class="btn primary" id="pickBtn">ファイルを選ぶ</label>
+    </div>
+    <div class="drop-busy" hidden>
+      <p class="busy-text" id="busyText">読み込み中…</p>
+      <div class="bar"><div class="bar-fill" id="busyBar"></div></div>
+    </div>
+    <p class="drop-error" id="dropError" role="alert" hidden></p>
+  </section>
+
+  <section class="unit" id="unit" aria-live="polite">
+    <div class="unit-head">
+      <p class="src"><span class="src-name" id="srcName">サンプル音源</span><span class="chip" id="srcChip">サンプル</span></p>
+      <p class="src-meta" id="srcMeta"></p>
+    </div>
+
+    <div class="lcd" id="lcd">
+      <div class="lcd-cell">
+        <p class="lcd-label">キー</p>
+        <p class="lcd-main" id="keyName">—</p>
+        <p class="lcd-sub" id="keySub">&nbsp;</p>
+      </div>
+      <div class="lcd-cell">
+        <p class="lcd-label">BPM <span class="led" id="beatLed" aria-hidden="true"></span></p>
+        <p class="lcd-main" id="bpmVal">—</p>
+        <p class="lcd-sub" id="bpmSub">&nbsp;</p>
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="readout">
+        <div class="meter-row"><span class="meter-label">キーの確度</span><span class="meter" id="keyMeter"><i></i><i></i><i></i></span><span class="meter-text" id="keyConfText"></span></div>
+        <p class="note" id="keyNote"></p>
+      </div>
+      <div class="readout">
+        <div class="meter-row"><span class="meter-label">BPMの確度</span><span class="meter" id="bpmMeter"><i></i><i></i><i></i></span><span class="meter-text" id="bpmConfText"></span></div>
+        <div class="bpm-tools">
+          <button type="button" class="btn small" id="bpmHalf">÷2</button>
+          <button type="button" class="btn small" id="bpmDouble">×2</button>
+          <button type="button" class="btn small ghost" id="bpmReset" hidden>元に戻す</button>
+        </div>
+        <p class="note" id="bpmNote"></p>
+      </div>
+    </div>
+
+    <div class="keyboard-wrap">
+      <svg id="keyboard" class="keyboard" viewBox="0 0 700 180" role="img" aria-label="音ごとの強さとスケール"></svg>
+      <p class="kb-legend"><span class="sw sw-bar"></span>曲中での音の強さ <span class="sw sw-dot"></span>スケールの音 <span class="sw sw-tonic"></span>主音</p>
+    </div>
+
+    <div class="transport" id="transport">
+      <button type="button" class="play" id="playBtn" aria-label="再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+      <div class="wave-wrap">
+        <canvas id="wave" class="wave" height="84" aria-label="波形。クリックで再生位置を移動"></canvas>
+        <div class="time"><span id="timeCur">0:00</span><span id="timeDur">0:00</span></div>
+      </div>
+    </div>
+    <div class="switches">
+      <label class="switch"><input type="checkbox" id="clickToggle"><span>BPMのクリック音を重ねる</span></label>
+      <label class="switch"><input type="checkbox" id="droneToggle"><span>主音を鳴らし続ける</span></label>
+      <button type="button" class="btn small" id="chordBtn">主和音を鳴らす</button>
+      <span class="nudge" id="liveNudge" hidden>ずれ <button type="button" class="btn small ghost" id="nudgeEarly">早く</button><span id="nudgeOut">±0ms</span><button type="button" class="btn small ghost" id="nudgeLate">遅く</button></span>
+      <button type="button" class="btn small" id="tapBtn" title="曲に合わせて3回以上押すと、BPMの倍・半分を自動で合わせます">タップでBPM</button>
+      <span class="tap-out" id="tapOut"></span>
+    </div>
+
+    <div class="block" id="modBlock" hidden>
+      <h2>転調</h2>
+      <ol class="mods" id="modList"></ol>
+    </div>
+
+    <div class="block">
+      <h2>キーを変えて歌う場合</h2>
+      <p class="block-sub">原曲キーから上げ下げしたときのキーです。押すとその主和音が鳴ります。</p>
+      <div class="transpose" id="transpose"></div>
+    </div>
+
+    <div class="block compare" id="compareBlock">
+      <h2>原曲との比較</h2>
+      <p class="block-sub" id="compareHelp">原曲を解析して「原曲として登録」を押してから歌ってみたの音源を解析すると、何キー上げ・下げしているかを表示します。</p>
+      <div class="compare-out" id="compareOut" hidden></div>
+      <div class="row-btns">
+        <button type="button" class="btn" id="setRefBtn">この曲を原曲として登録</button>
+        <button type="button" class="btn ghost" id="clearRefBtn" hidden>登録を解除</button>
+        <button type="button" class="btn ghost" id="copyBtn">結果をコピー</button>
+        <span class="copied" id="copied" hidden>コピーしました</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block history" id="historyBlock" hidden>
+    <div class="history-head"><h2>最近の解析</h2><button type="button" class="btn small ghost" id="clearHistory">履歴を消す</button></div>
+    <ol class="history-list" id="historyList"></ol>
+  </section>
+
+  <section class="block howto" id="howto">
+    <h2>YouTube・ニコニコの歌ってみたを調べるには</h2>
+    <div data-only="web">
+      <p>このページの「再生中のタブを解析」を使うと、YouTube などで流している曲をそのまま調べられます（パソコンの Chrome・Edge）。手順は<a href="guide.html">使い方</a>をご覧ください。よく使う人には、動画の横に結果を表示する<a href="extension.html">Chrome 拡張機能版</a>もあります。</p>
+    </div>
+    <div data-only="ext">
+      <ol class="steps">
+        <li>YouTube かニコニコで動画を開きます。</li>
+        <li>ツールバーの拡張機能アイコン（またはキーボードの <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>）を押すと、画面右上にパネルが出ます。</li>
+        <li>動画を再生すると数秒でキーとBPMが表示され、40秒ほどで安定します。広告の間は自動で止まり、別の動画に移ると最初から解析し直します。</li>
+      </ol>
+      <p>アイコンが見つからないときは、ツールバーのパズルの形のボタンから「歌ってみた キー＆BPMチェッカー」の横のピンを押して固定してください。YouTube・ニコニコ以外のサイトでも、動画を再生中にアイコンを押せば多くの場合解析できます。</p>
+    </div>
+    <p>精度の目安：キーはおおむね正確ですが、平行調（C と Am のように調号が同じ組）は取り違えることがあります。BPMは倍・半分の取り違えが起きやすいので、クリック音やタップで確かめてください。</p>
+  </section>
+
+</main>
+<footer class="site-foot"><div class="foot-inner">
+  <div class="foot-row">
+    <p>作った人：<strong>ゆのん</strong>（歌い手）　<a href="https://www.youtube.com/@%E3%82%86%E3%81%AE%E3%82%93-yunonunity" target="_blank" rel="noopener">YouTube</a>　<a href="https://x.com/yunonunity" target="_blank" rel="noopener">X（@yunonunity）</a></p>
+    <p class="foot-links"><a href="about.html">運営者情報・お問い合わせ</a><a href="privacy.html">プライバシーポリシー・免責事項</a></p>
+  </div>
+  <p>音声はすべてお使いのブラウザの中で解析され、外部には送信されません。　© 2026 ゆのん</p>
+</div></footer>
+<script src="assets/engine.js"></script>
+<script src="assets/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
