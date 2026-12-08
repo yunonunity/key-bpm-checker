@@ -51,6 +51,27 @@
   }
   function keyFromIndex(idx) { return idx < 12 ? E.keyInfo(idx, 'major') : E.keyInfo(idx - 12, 'minor'); }
   function transposeKey(k, n) { return E.keyInfo(k.tonic + n, k.mode); }
+  // キーの色：調号の主音（平行調は長調側）×30度。半音上がるごとに色相が30度進む
+  const pcOf = t => ((t % 12) + 12) % 12;
+  const sigPc = ki => pcOf(ki.mode === 'minor' ? ki.tonic + 3 : ki.tonic);
+  const keyHue = ki => (sigPc(ki) * 30 + 25) % 360;
+  const NAME_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function hueFromName(name) {
+    const m = /^([A-G])([♯♭#b]?)(m?)$/.exec(String(name || '').trim()); if (!m) return null;
+    return keyHue({ tonic: NAME_PC[m[1]] + (m[2] === '♯' || m[2] === '#' ? 1 : m[2] ? -1 : 0), mode: m[3] ? 'minor' : 'major' });
+  }
+  function setKeyColor(ki) {
+    const root = document.documentElement;
+    root.classList.toggle('has-key', !!ki);
+    if (ki) root.style.setProperty('--kh', String(keyHue(ki))); else root.style.removeProperty('--kh');
+    const pc = ki ? sigPc(ki) : -1;
+    document.querySelectorAll('#keyband li').forEach(li => li.classList.toggle('on', +li.dataset.pc === pc));
+    document.querySelectorAll('#brandMark i').forEach((el, i) => el.classList.toggle('on', i === pc));
+  }
+  function keyColor(h) {
+    const cs = getComputedStyle(document.documentElement);
+    return 'oklch(' + cs.getPropertyValue('--kl').trim() + ' ' + cs.getPropertyValue('--kch').trim() + ' ' + h + ')';
+  }
   function effectiveBpm() { const t = state.result && state.result.tempo; return t ? t.bpm * state.bpmFactor : null; }
 
   // ------------------------------------------------------------------
@@ -139,6 +160,7 @@
     $('liveNudge').hidden = !(state.isLive && $('clickToggle').checked);
     $('lcd').classList.toggle('pending', !r);
 
+    setKeyColor(k ? k.key : null);
     // キー
     if (k) {
       const ki = k.key;
@@ -250,7 +272,7 @@
     for (let n = -5; n <= 5; n++) {
       const kk = transposeKey(k.key, n);
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'tp' + (n === 0 ? ' zero' : '');
+      b.type = 'button'; b.className = 'tp kc' + (n === 0 ? ' zero' : ''); b.style.setProperty('--kh', String(keyHue(kk)));
       b.setAttribute('aria-label', (n === 0 ? '原曲キー ' : shiftLabel(n) + ' ') + kk.name + ' の主和音を鳴らす');
       b.innerHTML = '<span class="off"></span><span class="kn"></span>';
       b.querySelector('.off').textContent = n === 0 ? '原曲' : shiftLabel(n);
@@ -268,7 +290,7 @@
     if (!has) return;
     tl.forEach((s, i) => {
       const li = document.createElement('li');
-      if (s.shift || s.parallel) li.className = 'shifted';
+      li.className = 'kc' + (s.shift || s.parallel ? ' shifted' : ''); li.style.setProperty('--kh', String(keyHue(s.key)));
       li.innerHTML = '<span class="t"></span><span class="k"></span><span class="d"></span>';
       li.querySelector('.t').textContent = (state.isLive ? '開始' : '') + fmtTime(s.start) + '〜';
       setKeyText(li.querySelector('.k'), s.key.name);
@@ -310,14 +332,25 @@
       tempo = Math.abs(ratio - 1) < 0.02 ? 'テンポは原曲と同じです。' : [2, 0.5].some(x => Math.abs(ratio - x) < 0.03) ? 'BPMは倍・半分の関係で、実際のテンポは同じと思われます。' : 'テンポが原曲と違います（' + fmtBpm(ref.bpm) + ' → ' + fmtBpm(cur.bpm) + '）。';
     }
     out.hidden = false;
-    out.innerHTML = '<div class="cmp-side"><span class="lbl">原曲</span><span class="nm"></span><span class="kv k1"></span></div>' +
-      '<div class="cmp-shift"><div class="big"></div><div class="cap"></div></div>' +
-      '<div class="cmp-side"><span class="lbl">この音源</span><span class="nm"></span><span class="kv k2"></span></div><p class="cmp-foot"></p>';
+    const refKi = consistent ? E.keyInfo(cur.key.tonic - s, cur.key.mode) : E.keyInfo(ref.key.tonic, ref.key.mode);
+    const curKi = consistent ? E.keyInfo(cur.key.tonic, cur.key.mode) : expected;
+    const refHue = keyHue(refKi), curHue = keyHue(curKi);
+    let steps = '';
+    for (let n = -6; n <= 6; n++) {
+      const between = s !== 0 && n !== 0 && n !== s && Math.sign(n) === Math.sign(s) && Math.abs(n) < Math.abs(s);
+      steps += '<i class="st kc' + (n === 0 ? ' zero' : '') + (n === s && s !== 0 ? ' cur' : '') + (between ? ' path' : '') + '" style="--kh:' + ((refHue + n * 30 + 720) % 360) + '"></i>';
+    }
+    out.innerHTML = '<div class="cmp-side kc" style="--kh:' + refHue + '"><span class="lbl">原曲</span><span class="nm"></span><span class="kv k1"></span></div>' +
+      '<div class="cmp-shift kc" style="--kh:' + curHue + '"><div class="big"></div><div class="cap"></div></div>' +
+      '<div class="cmp-side r kc" style="--kh:' + curHue + '"><span class="lbl">この音源</span><span class="nm"></span><span class="kv k2"></span></div>' +
+      '<div class="ladder" role="img" aria-label="キーの段：原曲から ' + shiftLabel(s) + '">' + steps + '</div>' +
+      '<div class="ladder-l" aria-hidden="true"><span>−6</span><span class="z">原曲</span><span class="e">+6</span></div><p class="cmp-foot"></p>';
     const nms = out.querySelectorAll('.nm');
     nms[0].textContent = ref.name; nms[1].textContent = cur.name;
-    const refShown = consistent ? E.keyInfo(cur.key.tonic - s, cur.key.mode).name : ref.key.name;
-    setKeyText(out.querySelector('.k1'), refShown + '　' + fmtBpm(ref.bpm));
-    setKeyText(out.querySelector('.k2'), (consistent ? cur.key.name : expected.name) + '　' + fmtBpm(cur.bpm));
+    const k1 = out.querySelector('.k1'), k2 = out.querySelector('.k2');
+    setKeyText(k1, refKi.name); setKeyText(k2, curKi.name);
+    if (ref.bpm) { const sm = document.createElement('small'); sm.textContent = 'BPM ' + fmtBpm(ref.bpm); k1.appendChild(sm); }
+    if (cur.bpm) { const sm = document.createElement('small'); sm.textContent = 'BPM ' + fmtBpm(cur.bpm); k2.appendChild(sm); }
     out.querySelector('.big').textContent = shiftLabel(s);
     out.querySelector('.cap').textContent = cap;
     out.querySelector('.cmp-foot').textContent = (consistent ? '' : 'それぞれのキー判定とは食い違うため参考値です。音の分布の比較では ' + shiftLabel(s) + ' が最も近い結果でした。') + tempo;
@@ -341,6 +374,7 @@
       li.innerHTML = '<span class="hn"></span><span class="hk"></span><span class="hb"></span>';
       li.querySelector('.hn').textContent = x.name;
       setKeyText(li.querySelector('.hk'), x.key);
+      const hh = hueFromName(x.key); if (hh != null) { li.querySelector('.hk').classList.add('kc'); li.querySelector('.hk').style.setProperty('--kh', String(hh)); }
       li.querySelector('.hb').textContent = fmtBpm(x.bpm);
       ol.appendChild(li);
     });
@@ -526,14 +560,15 @@
     g.clearRect(0, 0, w, h);
     const env = state.envelope; if (!env || !state.buffer) return;
     const dur = state.buffer.duration;
-    const ink = cssVar('--ink'), sub = cssVar('--sub'), signal = cssVar('--signal'), line = cssVar('--line'), bar = cssVar('--bar');
+    const ink = cssVar('--ink'), sub = cssVar('--sub'), line = cssVar('--line');
+    const mk = state.result && state.result.key ? keyColor(keyHue(state.result.key.key)) : ink;
     const bandH = 7, mid = (h - bandH - 4) / 2;
     const played = curTime() / dur;
     for (let x = 0; x < w; x++) {
       const v = env[Math.min(env.length - 1, Math.floor(x / w * env.length))];
       const a = Math.max(1, v * (mid - 4));
-      g.fillStyle = x / w <= played ? ink : sub;
-      g.globalAlpha = x / w <= played ? 0.9 : 0.45;
+      g.fillStyle = x / w <= played ? mk : sub;
+      g.globalAlpha = x / w <= played ? 1 : 0.4;
       g.fillRect(x, mid - a, 1, a * 2);
     }
     g.globalAlpha = 1;
@@ -542,15 +577,15 @@
     const y0 = h - bandH - 1;
     if (tl && tl.length) {
       tl.forEach(s => {
-        g.fillStyle = s.shift || s.parallel ? signal : line;
+        g.fillStyle = keyColor(keyHue(s.key)); g.globalAlpha = s.shift || s.parallel ? 1 : 0.55;
         const x0 = s.start / dur * w, x1 = Math.min(w, s.end / dur * w);
         g.fillRect(x0, y0, Math.max(1, x1 - x0 - 1), bandH);
       });
+      g.globalAlpha = 1;
     } else { g.fillStyle = line; g.fillRect(0, y0, w, bandH); }
     // 再生位置
-    g.fillStyle = signal;
+    g.fillStyle = ink;
     g.fillRect(Math.min(w - 2, played * w), 0, 2, h);
-    void bar;
   }
   $('wave').addEventListener('click', e => {
     if (!state.buffer) return;

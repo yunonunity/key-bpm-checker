@@ -1,39 +1,48 @@
 /* サイト版の共通部分（ナビ・記事・フッター） */
-.site-nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--case) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.nav-inner { max-width: 1040px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
-.brand img { width: 26px; height: 26px; border-radius: 6px; }
-.site-nav nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+.site-nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 980px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 22px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 15px; }
+/* ロゴ：12色の帯（いまのキーの色がわかると高くなる） */
+.brand-mark { display: inline-grid; grid-template-columns: repeat(12, 3px); gap: 1.5px; align-items: end; height: 18px; }
+.brand-mark i { display: block; height: 10px; border-radius: 1.5px; background: var(--key); }
+.brand-mark i.on { height: 18px; }
+.site-nav nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
 .site-nav nav a { color: var(--sub); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .site-nav nav a:hover { color: var(--ink); }
-.site-nav nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.site-nav nav a[aria-current="page"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
 
-.article { max-width: 46em; display: grid; gap: 14px; line-height: 1.85; }
-.article h1 { font-size: 26px; line-height: 1.4; }
-.article h2 { font-size: 19px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
-.article p, .article li, .article td, .article dd { font-size: 15px; }
-.article-lede { color: var(--sub); }
-.article ul, .article ol { padding-left: 1.4em; display: grid; gap: 6px; }
-.article a { color: var(--accent); text-underline-offset: 3px; }
-.article code, .article kbd { font-family: var(--font-display); font-size: 13px; background: var(--face); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+/* 記事 */
+.article { max-width: 44em; display: grid; gap: 16px; line-height: 1.9; }
+.article h1 { font-size: 32px; font-weight: 800; line-height: 1.35; }
+.article h2 { font-size: 20px; font-weight: 800; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); line-height: 1.5; }
+.article p, .article li, .article td, .article dd { font-size: 15.5px; }
+.article-lede { color: var(--sub); font-size: 16.5px !important; }
+.article ul, .article ol { padding-left: 1.4em; display: grid; gap: 6px; margin: 0; }
+.article ol.steps { font-size: inherit; max-width: none; }
+.article a { color: var(--ink); text-decoration-color: var(--faint); }
+.article a:hover { text-decoration-color: currentColor; }
+.article b, .article strong { font-weight: 800; }
+.article code, .article kbd { font-family: var(--font-display); font-size: 13px; background: var(--raise); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
 .article .btn { text-decoration: none; display: inline-flex; }
-.article-next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.tip { background: var(--face); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; display: grid; gap: 6px; }
-.tip-title { font-weight: 700; }
+.article-next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.tip { background: var(--raise); border-radius: 14px; padding: 16px 20px; display: grid; gap: 6px; }
+.tip-title { font-weight: 800; }
 .table-wrap { overflow-x: auto; }
-.compare-table { border-collapse: collapse; width: 100%; min-width: 480px; background: var(--face); border-radius: 8px; overflow: hidden; }
-.compare-table th, .compare-table td { border-bottom: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
-.compare-table thead th { background: var(--case); font-size: 14px; }
-.compare-table tbody th { font-weight: 500; color: var(--sub); white-space: nowrap; }
-.info { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
+.compare-table { border-collapse: collapse; width: 100%; min-width: 480px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.compare-table th, .compare-table td { border-bottom: 1px solid var(--line); padding: 9px 12px 9px 0; text-align: left; vertical-align: top; }
+.compare-table tr:last-child th, .compare-table tr:last-child td { border-bottom: 0; }
+.compare-table thead th { font-size: 13.5px; color: var(--sub); font-weight: 700; }
+.compare-table tbody th { font-weight: 700; white-space: nowrap; }
+.info { display: grid; grid-template-columns: max-content 1fr; gap: 6px 22px; margin: 0; }
 .info dt { color: var(--sub); }
+.info dd { margin: 0; }
 .meta { color: var(--sub); font-size: 14px; }
 
 .site-foot { border-top: 1px solid var(--line); margin-top: 24px; }
-.foot-inner { max-width: 1040px; margin: 0 auto; padding: 22px 24px 36px; display: grid; gap: 10px; font-size: 14px; color: var(--sub); }
+.foot-inner { max-width: 980px; margin: 0 auto; padding: 24px 24px 40px; display: grid; gap: 10px; font-size: 13.5px; color: var(--sub); }
 .foot-row { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; justify-content: space-between; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.site-foot a { color: var(--sub); text-underline-offset: 3px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.site-foot a { color: var(--sub); }
 .site-foot a:hover { color: var(--ink); }
 .site-foot strong { color: var(--ink); }
 
@@ -41,9 +50,10 @@
 .ad-slot { min-height: 0; }
 .ad-slot:empty { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .nav-inner { padding: 8px 16px; }
   .site-nav nav { gap: 2px 14px; font-size: 13px; }
-  .article h1 { font-size: 22px; }
-  .foot-inner { padding: 18px 16px 30px; }
+  .article h1 { font-size: 25px; }
+  .article h2 { font-size: 18px; }
+  .foot-inner { padding: 20px 16px 32px; }
 }

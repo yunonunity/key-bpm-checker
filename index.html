@@ -17,13 +17,13 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=M+PLUS+2:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="site-nav"><div class="nav-inner">
-  <a class="brand" href="./"><img src="assets/favicon.png" alt="" width="26" height="26">歌ってみた キー＆BPMチェッカー</a>
+  <a class="brand" href="./"><span class="brand-mark" id="brandMark" aria-hidden="true"><i class="kc" style="--kh:25"></i><i class="kc" style="--kh:55"></i><i class="kc" style="--kh:85"></i><i class="kc" style="--kh:115"></i><i class="kc" style="--kh:145"></i><i class="kc" style="--kh:175"></i><i class="kc" style="--kh:205"></i><i class="kc" style="--kh:235"></i><i class="kc" style="--kh:265"></i><i class="kc" style="--kh:295"></i><i class="kc" style="--kh:325"></i><i class="kc" style="--kh:355"></i></span>歌ってみた キー＆BPMチェッカー</a>
   <nav aria-label="サイト内"><a href="./" aria-current="page">ツール</a><a href="guide.html">使い方</a><a href="key.html">キーの話</a><a href="bpm.html">BPMの話</a><a href="extension.html">拡張機能</a></nav>
 </div></header>
 <main class="page">
@@ -38,6 +38,7 @@
     <p>YouTube かニコニコで動画を開いて、ツールバーの拡張機能アイコン（<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>）を押してください。動画の横にキーとBPMが表示されます。このページでは、手元の音声ファイルを解析できます。</p>
   </section>
 
+  <div class="sources">
   <section class="live" id="live" hidden aria-label="再生中のタブを解析">
     <div class="live-idle" id="liveIdle">
       <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36v22H6zm4 4v14h28V14zM16 38h16v4H16z" fill="currentColor"/><path d="M21 17.5v7l6-3.5z" fill="currentColor"/></svg>
@@ -74,6 +75,7 @@
     </div>
     <p class="drop-error" id="dropError" role="alert" hidden></p>
   </section>
+  </div>
 
   <section class="unit" id="unit" aria-live="polite">
     <div class="unit-head">
